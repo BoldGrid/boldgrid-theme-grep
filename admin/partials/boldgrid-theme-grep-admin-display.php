@@ -30,8 +30,8 @@ $grep = new Boldgrid_Theme_Grep_Admin_Grep();
 	</p>
 
 	<?php
-	// If shell_exec doesn't seem to be working, abort.
-	if ( null === shell_exec( 'pwd' ) ) { // phpcs:ignore
+	// If shell_exec doesn't seem to be working, abort. PHP 8 removes disabled functions, so calling one is fatal.
+	if ( ! function_exists( 'shell_exec' ) || null === shell_exec( 'pwd' ) ) { // phpcs:ignore
 		die( '<div id="bgthgr-notice-1" class="notice notice-error inline"><p>The php function <code>shell_exec</code> is not available. This plugin cannot run.</p></div>' );
 	}
 

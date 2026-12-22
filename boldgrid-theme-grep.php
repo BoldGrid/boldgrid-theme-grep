@@ -14,7 +14,9 @@
  * @wordpress-plugin
  * Plugin Name:       Theme Grep by BoldGrid
  * Description:       Theme Grep helps to review WordPress themes by automating many searches (greps) used to "snoop around" the theme's code.
- * Version:           1.0.0
+ * Version:           1.0.1
+ * Requires at least: 4.1
+ * Requires PHP:      7.4
  * Author:            BoldGrid
  * Author URI:        https://www.boldgrid.com
  * License:           GPL-2.0+
@@ -24,8 +26,11 @@
  */
 
 // If this file is called directly, abort.
-if ( ! defined( 'WPINC' ) ) {
-	die;
+defined( 'WPINC' ) || die;
+
+if ( ! defined( 'BOLDGRID_THEME_GREP_EOL_NOTICE' ) ) {
+	define( 'BOLDGRID_THEME_GREP_EOL_NOTICE', true );
+	require_once dirname( __FILE__ ) . '/includes/class-boldgrid-theme-grep-eol-notice.php';
 }
 
 /**
@@ -33,7 +38,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'BOLDGRID_THEME_GREP_VERSION', '1.0.0' );
+define( 'BOLDGRID_THEME_GREP_VERSION', '1.0.1' );
 
 if ( ! defined( 'BOLDGRID_THEME_GREP_PATH' ) ) {
 	define( 'BOLDGRID_THEME_GREP_PATH', dirname( __FILE__ ) );

@@ -54,7 +54,7 @@ class Boldgrid_Theme_Grep_Admin_Grep {
 
 		$cmd = str_replace( '<THEME>', $this->get_template_directory(), $cmd );
 
-		$output = trim( shell_exec( $cmd ) ); //phpcs:ignore
+		$output = trim( (string) shell_exec( $cmd ) ); //phpcs:ignore
 		$output = explode( "\n", $output );
 
 		foreach ( $output as $line ) {
